@@ -1,0 +1,50 @@
+OUR 2026 • SIDE QUESTS
+
+Open index.html in a browser. Sam’s letter appears first on every visit.
+Select See our photos to enter the scrapbook. Select Read letter to read
+it again and Back to photos to return to the same spot in the gallery.
+
+The page works offline. Tap a photo to enlarge it, swipe left or right, or
+use the arrow keys. Play music starts the optional instrumental.
+
+EDITING THE GIFT
+
+1. Open the extracted folder in VS Code. Edit memories.js.
+2. The greeting, letter, closing and signature are below the photos. Leave
+   a blank line between paragraphs and keep the backticks around the text.
+3. Save and refresh index.html to see your changes.
+
+The photo entries are in the order you sent them. The gallery wraps, so
+the photobooth photo also appears to the left of the first photo on desktop.
+The first one in the list starts in the middle. Each entry contains a file
+path, a caption, an image description and a focus point for the square crop.
+Photos 2 through 6 have black bars hidden in the enlarged view. The original
+files are intact. Remove the trimBars line if you replace one of these photos.
+
+You can copy a photo entry, then change its file name, caption and description.
+Put new JPEG, PNG or WebP pictures in photos. Use the same spelling and case
+for each path as the name on disk. The subtitle is editable too.
+
+To change the music, put your own track in assets and update the music path
+in memories.js. Set music to "" to hide the button. Music starts only on tap.
+
+SHARING
+
+The standalone HTML copy is ready to send privately. The ZIP contains the
+project you can edit. Changes in this folder only appear in a new export.
+
+To export a new copy after editing, use Node.js. Open a terminal in the
+folder containing index.html and run
+
+    node make-gift.cjs
+
+This generates Our-2026-Side-Quests.html beside index.html with the photos,
+music, fonts and code embedded. Newer copies get a number at the end of
+the filename. Open the latest copy to check it before sending it.
+
+If a chat or email app shows a blank preview, download the HTML file and
+open it in a browser. If the app blocks HTML, zip the folder and have your
+friend extract it and open index.html. Remove unused files before sharing.
+
+Anyone with the finished file can read the letter and save the pictures.
+The font licenses are in assets/fonts.

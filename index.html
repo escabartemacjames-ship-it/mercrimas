@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8f4e9">
+  <title>Our 2026 • Us on film</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23cb392b' d='M16 29Q-7 11 6 5Q12 2 16 10Q22 0 28 6Q36 14 16 29'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <!-- Your photos, captions and letter are in memories.js. -->
+  <script src="memories.js" defer></script>
+  <script src="album.js" defer></script>
+</head>
+<body>
+  <!-- Hand-drawn details used throughout the album. -->
+  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="artwork">
+    <defs>
+      <symbol id="arrow" viewBox="0 0 32 32">
+        <path d="M4 16.8C11 16.6 18 15.7 27 16M18 6.8C21.2 10.6 25.3 13.5 28 16.1Q23 20.2 18.7 25.6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.25"/>
+      </symbol>
+      <symbol id="x" viewBox="0 0 28 28">
+        <path d="M6 5Q15 15 22 23M22 5Q11 16 5.5 22" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.4"/>
+      </symbol>
+      <symbol id="heart" viewBox="0 0 72 64">
+        <path d="M34 59C26 49 1 30 5 13C9-1 28 3 35 23C40 10 51 0 61 6C78 15 57 45 34 59Z" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M34 61C14 40 3 26 7 13M34 25Q42 6 55 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="smile" viewBox="0 0 100 100">
+        <path fill="#fffdf4" d="M49 1C80-1 98 22 99 50C99 76 78 99 49 99C22 99 1 79 1 51C0 24 21 3 49 1Z"/>
+        <path d="M50 6C76 5 94 24 94 50C94 74 75 94 49 94C25 94 6 76 6 51C6 25 25 7 50 6Z" fill="#ffce40" stroke="#28241f" stroke-width="2.8"/>
+        <g fill="#28241f"><ellipse cx="37" cy="40" rx="4" ry="9"/><ellipse cx="63" cy="39" rx="4" ry="9"/></g>
+        <path d="M23 55C32 82 68 82 78 53M19 57L26 53M74 51L81 54" stroke="#28241f" stroke-width="3.7" fill="none" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="star" viewBox="0 0 100 100">
+        <path d="M49 6Q54 3 57 12L67 36L93 38Q98 39 93 44L71 61L78 88Q79 94 73 91L49 75L22 90Q16 92 19 85L27 59L7 40Q2 35 10 35L37 34Z" fill="none" stroke="#fffdf7" stroke-width="9" stroke-linejoin="round"/>
+        <path d="M49 6Q54 3 57 12L67 36L93 38Q98 39 93 44L71 61L78 88Q79 94 73 91L49 75L22 90Q16 92 19 85L27 59L7 40Q2 35 10 35L37 34Z" fill="#ffcf44" stroke="#29241f" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M48 24L42 40L25 41" fill="none" stroke="#fff2ac" stroke-width="3.4" stroke-linecap="round"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <header class="masthead" id="album-header" hidden>
+    <div class="brand">
+      <svg viewBox="0 0 72 60" aria-hidden="true">
+        <g fill="#fdf9ef" stroke="#28251f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M10 17V11H21L22 17M28 17L31 9L48 9L53 17" fill="#f3c964"/>
+          <path d="M9 16L62 16Q67 16 67 20L67 49Q67 54 62 54L10 54Q5 54 5 49L5 21Q5 16 9 16Z"/>
+          <path d="M5 26H67L67 47L5 47Z" fill="#df4939"/>
+          <path d="M12 21H18M54 21L61 21"/>
+          <circle cx="36" cy="36" r="14"/><circle cx="36" cy="36" r="9" fill="#303635"/>
+          <path d="M31 35Q32 31 36 31" stroke="#fff9ee"/>
+          <path d="M55 9L58 3M62 12L68 8M25 4L23 1"/>
+        </g>
+      </svg>
+      Us on film
+    </div>
+    <nav aria-label="Scrapbook controls">
+      <button type="button" id="music" aria-pressed="false" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="note">
+          <path d="M8 17V6L20 3V14M8 9L20 6" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <g fill="currentColor"><ellipse cx="5.5" cy="17.6" rx="3.6" ry="2.9" transform="rotate(-20 5.5 17.6)"/><ellipse cx="17.6" cy="14.6" rx="3.6" ry="2.9" transform="rotate(-20 17.6 14.6)"/></g>
+        </svg>
+        <span class="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span id="track-label">Play music</span>
+      </button>
+      <button type="button" id="read" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+          <rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="M3 6L12 13L21 6"/>
+        </svg>
+        Read letter
+      </button>
+    </nav>
+    <audio id="track" loop preload="none"></audio>
+  </header>
+
+  <main id="album-page" hidden>
+    <section class="intro" aria-labelledby="title">
+      <h1 id="title" tabindex="-1">
+        <svg class="sparkles" aria-hidden="true" viewBox="0 0 92 86">
+          <g stroke="#292620" fill="#ffcc41" stroke-linejoin="round" stroke-width="2.8">
+            <path d="M35 10Q35 38 63 46C40 48 34 59 31 80Q27 52 4 46Q31 41 35 10Z"/>
+            <path d="M75 4Q74 21 88 24Q75 27 73 42Q70 28 59 23Q73 20 75 4Z"/>
+          </g>
+        </svg>
+        Our <span class="date"><span id="year">2026</span><svg class="underline" viewBox="0 0 300 27" preserveAspectRatio="none" aria-hidden="true">
+          <path fill="currentColor" d="M3 16Q98-7 275 5C294 7 306 12 294 12C187 7 103 11 7 22Q-3 22 3 16Z"/>
+          <path d="M66 23Q187 7 253 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3.4"/>
+        </svg></span>
+        <svg class="big-heart" aria-hidden="true" viewBox="0 0 94 90">
+          <use href="#heart" x="7" y="14" width="72" height="64"/>
+          <path d="M73 12L79 2M82 20L93 14M84 31L93 31" stroke="currentColor" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+        </svg>
+      </h1>
+      <p id="subtitle" lang="fil"></p>
+    </section>
+
+    <section class="album" aria-label="Our photos" aria-roledescription="carousel">
+      <div class="stage" id="stage">
+        <div id="prints"></div>
+        <svg class="sticker happy" aria-hidden="true"><use href="#smile"/></svg>
+        <svg class="sticker lucky" aria-hidden="true"><use href="#star"/></svg>
+        <div class="hint" aria-hidden="true">
+          <svg viewBox="0 0 96 62">
+            <path d="M4 18C25 2 57 6 57 23C57 39 34 40 38 27C43 12 80 16 89 57M76 47L90 58L92 42" stroke="currentColor" stroke-linecap="round" fill="none" stroke-width="2.5" stroke-linejoin="round"/>
+          </svg>
+          <span>tap a photo!</span>
+        </div>
+      </div>
+      <div class="pager">
+        <button type="button" class="round previous" data-move="-1" aria-label="Previous photo"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        <div id="dots" aria-label="Choose a photo" role="group"></div>
+        <button type="button" class="round" data-move="1" aria-label="Next photo"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      </div>
+      <div class="sr-only" id="announce" aria-live="polite" aria-atomic="true"></div>
+    </section>
+  </main>
+  <noscript>Turn on JavaScript to read the letter and see the photos.</noscript>
+
+  <template id="print-template">
+    <button type="button" class="print" aria-haspopup="dialog">
+      <span class="tape" aria-hidden="true"></span>
+      <span class="picture"><img alt="" draggable="false"></span>
+      <span class="caption" lang="fil"><span></span><svg aria-hidden="true"><use href="#heart"/></svg></span>
+    </button>
+  </template>
+
+  <dialog id="viewer" aria-label="Full photo">
+    <div class="full-print">
+      <button type="button" class="round dismiss" aria-label="Close photo" autofocus><svg aria-hidden="true"><use href="#x"/></svg></button>
+      <div class="full-picture"><img id="full-image" alt="" draggable="false"></div>
+      <div class="viewer-footer">
+        <button type="button" class="round previous" data-move="-1" aria-label="Previous photo"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        <div aria-live="polite" aria-atomic="true"><p id="full-caption" lang="fil"></p><p id="full-count"></p></div>
+        <button type="button" class="round" data-move="1" aria-label="Next photo"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="letter" class="opening" aria-labelledby="greeting">
+    <article class="paper" lang="fil">
+      <button type="button" class="round dismiss" aria-label="Close letter" hidden><svg aria-hidden="true"><use href="#x"/></svg></button>
+      <div class="letter-top">
+        <h2 id="greeting" tabindex="-1" autofocus></h2>
+        <div class="stamp" aria-hidden="true"><svg><use href="#heart"/></svg><span id="postmark"></span></div>
+      </div>
+      <div id="message"></div>
+      <div class="letter-footer">
+        <div class="sign-off">
+          <span id="closing"></span>
+          <strong id="signature"></strong>
+        </div>
+        <button type="button" id="see-photos" lang="en">
+          <span id="see-label">See our photos</span>
+          <svg aria-hidden="true"><use href="#arrow"/></svg>
+        </button>
+      </div>
+    </article>
+  </dialog>
+  <div role="status" id="notification" hidden></div>
+</body>
+</html>
